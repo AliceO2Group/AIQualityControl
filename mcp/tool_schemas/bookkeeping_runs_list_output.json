@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": ["data", "meta", "request_url"],
+  "properties": {
+    "data": {
+      "type": "array",
+      "description": "The runs on this page; each run has fields such as runNumber, definition, runQuality, timeO2Start, runDuration, detectors, lhcPeriod.",
+      "items": {"type": "object"}
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "object",
+          "properties": {
+            "totalCount": {"type": "integer", "description": "Runs matching the filters, on all pages."},
+            "pageCount": {"type": "integer", "description": "Number of pages of `limit` runs."}
+          }
+        }
+      }
+    },
+    "request_url": {"type": "string", "description": "The Bookkeeping URL that was called, without the token."}
+  }
+}

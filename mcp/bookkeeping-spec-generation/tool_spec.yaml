@@ -1,0 +1,271 @@
+# Bookkeeping API -- all 70 resources.
+# Each key is a resource: pass it verbatim as `resource`, filling {placeholders} via path_params.
+# Omitted keys mean no: no `paginate` = not paginated, no `filters` = takes no filter[...].
+# `filters` maps each filter name to the shape of its value; a wrong name or shape is
+# rejected with the valid options.
+# Filter value shapes:
+#   text, int, number, bool: one value
+#   list: JSON array, e.g. ["a", "b"];  [A, B]: list of only these values;  a|b: exactly one of these
+#   comma list: one string, e.g. "9867,9868" ("ranges ok": "12,15-18")
+#   time window: {"from": ISO-8601, "to": ISO-8601}, either side optional
+#   compare X: {"operator": "<"|"<="|"="|">="|">", "limit": X}
+#   {key: shape, ...}: object with these keys
+/attachments/{attachmentId}:
+  about: Get one attachment's raw file content
+/configuration:
+  about: Request to provide configuration to the frontend
+/ctp-trigger-counters/{runNumber}:
+  about: Return all the trigger counters for a given run
+/dataPasses:
+  about: List All DataPasses with statistics
+  paginate: true
+  sort: [id, name]
+  filters:
+    ids: list of numbers
+    lhcPeriodIds: list of numbers
+    names: list
+    permittedNonPhysicsNames: comma list
+    simulationPassIds: list of numbers
+/dataPasses/skimming/runs:
+  about: Fetch skimmable runs list with information whether they are ready for skimming
+  query_required: [dataPassId]
+/detectors:
+  about: Endpoint to list all the detectors
+/dpl-detectors:
+  about: Endpoint handler to list all dpl detectors
+/dpl-process/detectors:
+  about: Route to fetch all the DPL detectors that have at least one executed process for a given run
+  query_required: [runNumber]
+/dpl-process/executions:
+  about: Route to fetch all executions of a given process on a given host for a given run and detector
+  query_required: [runNumber, detectorId, processId, hostId]
+/dpl-process/hosts:
+  about: Route to fetch all the hosts that on which a given process has been executed for a given run and detector
+  query_required: [runNumber, detectorId, processId]
+/dpl-process/processes:
+  about: Route to fetch all the processes that have been executed at least once for a given run and detector
+  query_required: [runNumber, detectorId]
+/environments:
+  about: List environments
+  paginate: true
+/environments/{envId}:
+  about: Get one environment
+/environments/{envId}/logs:
+  about: Route to fetch all the logs for a given environment
+/flps:
+  about: Get all flps.
+  paginate: true
+  sort: [id, text]
+/flps/{flpId}:
+  about: Get flp.
+/gaqDetectors:
+  about: List detectors contributing to GAQ for given data pass and run
+  query_required: [dataPassId, runNumber]
+/lhcFills:
+  about: List LHC fills
+  paginate: true
+  filters:
+    beamDuration: compare "H:MM:SS"
+    beamTypes: [NE10 - NE10, O8 - O8, PB82 - PB82, PROTON - O8, PROTON - PROTON]
+    fillNumbers: comma list, ranges ok
+    hasStableBeams: bool
+    runDuration: compare "H:MM:SS"
+    schemeName: text
+    stableBeamsEnd: time window
+    stableBeamsStart: time window
+/lhcFills/beamTypes:
+  about: Retrieve a list of unique beam types
+/lhcFills/stable-beams-ended-within:
+  about: Route to fetch all the lhc fills that are ended in a given period
+  query_required: [from, to]
+/lhcFills/{fillNumber}:
+  about: Get one LHC fill
+/lhcFills/{fillNumber}/logs:
+  about: Route to fetch all the logs for a given LHC fill
+/lhcFills/{fillNumber}/runs:
+  about: List the runs of an LHC fill
+/lhcFills/{fillNumber}/runs/{runNumber}:
+  about: Get one run of an LHC fill
+/lhcPeriodsStatistics:
+  about: List All LHC Periods with statistics
+  paginate: true
+  sort: [id, name, avgCenterOfMassEnergy, year, pdpBeamTypes]
+/lhcPeriodsStatistics/{lhcPeriodId}:
+  about: Get one LHC Period with given id with statistics
+/logs:
+  about: Get all logs.
+  paginate: true
+  sort: [id, title, author, createdAt, tags, runs, environments]
+  sort_max_keys: 1
+  filters:
+    author: comma list
+    content: text
+    created: time window
+    environmentIds: list
+    fillNumbers: list of numbers
+    origin: human|process
+    parentLog: int
+    rootLog: int
+    rootOnly: bool
+    runNumbers: list of numbers
+    tags: {values: list, operation: and|or}  # values from [Beam Instrumentation, Bookkeeping, CALIBRATION, CCDB, COSMICS, CPV, CRU, CTP, DCS, DCS Shifter, DCS_CALIB, DET_TUNING, DM minute, DP process - FLP199, DPG, ECS, ECS Shifter, EMC, EOS QC, EOS/ECS, EPN, EPN STRESS TEST, EPN/PDP, Emulated PP, Emulated Pb-Pb, EoS, EoS/DCS, EventDisplay, FDD, FIT, FLP, FT0, FV0, HMP, HMPID, IR_100kHz, IR_15MHz, IR_1MHZ, IR_2MHZ, IR_3.8MHz, IR_38, IR_38MHZ, IR_3MHZ, IR_4MHZ, IR_5KHz, ITS, ITS Critical, LHC22a, LHC22b, LHC22c, LHC22d, LHC22e, LHC22f, LHC22g, LHC22h, LHC22i, LHC22j, LHC22k, LHC22l, LHC22m, LHC22n, LHC22o, LHC_IF, LVPS, MCH, MFT, MFT Expert, MID, MU_0.005, MU_0.01, MU_0.03, MU_0.05, Minutes, Not for physics, P2INFO, PDP, PHS, PHYSICS, PILOT 2022, QC, QC Shifter, QC/PDP Shifter, RC, Release Coordination, SL, SL/ECS, SLIMOS, SOFTWARE WORKOUT, SOLAR, SYNTHETIC, SYNTHETIC PP, SYNTHETIC PbPb, Safety, Shift Leader, Solenoid +0.2T, Solenoid +0.5T, Solenoid -0.2T, Solenoid -0.5T, Special Run 2024, Special Run 2025, System Test 2024, System Test 2025, TECHNICAL, TED 2022, TOF, TPC, TPC SCAN, TRD, TRD HV, TRD Kr, TRIGGER, TestTag, VdM_SCAN, YETS Support, ZDC, ZERO Field, oncall, test]
+    title: text
+/logs/root:
+  about: Get all root logs
+  paginate: true
+/logs/{logId}:
+  about: Get log.
+/logs/{logId}/attachments:
+  about: Get all attachments from log
+  query_optional: [mimetype]
+/logs/{logId}/attachments/{attachmentId}:
+  about: Get attachment from log
+  query_optional: [mimetype]
+/logs/{logId}/children:
+  about: Get all child logs by parent id
+/logs/{logId}/tags:
+  about: Lists all tags associated with a log.
+/logs/{logId}/tree:
+  about: Get the Log tree for a given Log.
+/qcFlagTypes:
+  about: List all QC flag types
+  paginate: true
+  sort: [id, name, bad, method, archived, createdAt, updatedAt]
+/qcFlagTypes/{id}:
+  about: Get one QC Flag Type by its id
+/qcFlags/gaq:
+  about: Get QC flags in GAQ effective periods for given data pass and run
+  query_optional: [dataPassId, runNumber]
+/qcFlags/perDataPass:
+  about: List All QcFlags for a given data pass
+  paginate: true
+  query_optional: [dataPassId, runNumber, dplDetectorId, filter]
+/qcFlags/perSimulationPass:
+  about: List all QC flags for a given simulation pass
+  paginate: true
+  query_optional: [simulationPassId, runNumber, dplDetectorId, filter]
+/qcFlags/summary:
+  about: Get QC flags summary for data/simulation pass
+/qcFlags/summary/gaq:
+  about: Get GAQ summary for given data pass
+  query_required: [dataPassId, runNumber]
+  query_optional: [mcReproducibleAsNotBad]
+/qcFlags/synchronous:
+  about: List All synchronous QcFlags for given run and detector
+  paginate: true
+  query_optional: [runNumber, detectorId, filter]
+/qcFlags/{id}:
+  about: Get one QC Flag by its id
+/runTypes:
+  about: List run types
+  paginate: true
+/runTypes/{runTypeId}:
+  about: Get one run type
+/runs:
+  about: Get all runs.
+  paginate: true
+  sort: [id, runNumber, text]
+  include: [effectiveQcFlags]
+  filters:
+    beamModes: [ADJUST, BEAM DUMP, CYCLING, FLAT TOP, INJECTION PHYSICS BEAM, INJECTION PROBE BEAM, INJECTION SETUP BEAM, LOST BEAMS, NO BEAM, PREPARE RAMP, RAMP, RAMP DOWN, SETUP, SQUEEZE, STABLE BEAMS]
+    beamTypes: [NE10 - NE10, O8 - O8, PB82 - PB82, PROTON - O8, PROTON - PROTON]
+    calibrationStatuses: [SUCCESS, FAILED, NO STATUS]
+    ctfFileCount: compare int
+    dataPassIds: list of numbers
+    dcs: bool
+    ddflp: bool
+    definitions: [PHYSICS, COSMICS, TECHNICAL, SYNTHETIC, CALIBRATION, COMMISSIONING]  # what 'PHYSICS runs' usually means
+    detectors: {operator: or|and|none, values: comma list}  # values from [CEN, CPV, CTP, EMC, EVP, EVS, FDD, FT0, FV0, GLO, GMU, HMP, ITS, MCH, MFT, MID, MTE, MUD, PHS, TOF, TPC, TRD, TST, VTX, ZDC]
+    detectorsQcNotBadFraction: {mcReproducibleAsNotBad: bool, _<n>: compare number}  # keys are _<detectorId>, ids from /detectors
+    environmentIds: comma list
+    eorReason: {category: text, title: text, description: text}
+    epn: bool
+    fillNumbers: comma list
+    gaq: {notBadFraction: compare number, mcReproducibleAsNotBad: bool}
+    inelasticInteractionRateAtEnd: compare number
+    inelasticInteractionRateAtMid: compare number
+    inelasticInteractionRateAtStart: compare number
+    inelasticInteractionRateAvg: compare number
+    lhcPeriodIds: list of numbers
+    lhcPeriods: comma list
+    magnets: {l3: int, dipole: int}
+    muInelasticInteractionRate: compare number
+    nDetectors: compare int
+    nEpns: compare int
+    nFlps: compare int
+    o2end: time window
+    o2start: time window
+    odcTopologyFullName: text
+    otherFileCount: compare int
+    pdpBeamTypes: [NeNe, OO, PbPb, cosmic, pO, pp, technical]
+    runDuration: compare int (ms)
+    runNumbers: comma list, ranges ok
+    runQualities: [good, bad, test, none]
+    runTypes: list of IDs as strings, e.g. ["1"]  # send the IDs, not the names; for PHYSICS/COSMICS/... use definitions; IDs: ALTRO=26, CALIBRATION=15, CALIBRATION_ALTRO_VALIDATION=27, CALIBRATION_ANALOG_SCAN=7, CALIBRATION_DIGITAL_SCAN=6, CALIBRATION_FHR=23, CALIBRATION_ITHR_TUNING=12, CALIBRATION_PULSE_LENGTH=24, CALIBRATION_THR_SCAN=10, CALIBRATION_VCASN_TUNING=11, CALIBRATION_VRESETD=25, CALIB_NOISE=17, COSMICS=16, LASER=5, NOISE=21, NONE=3, PEDESTAL=9, PEDESTALS=19, PHYSICS=1, PULSER=13, STANDALONE=22, SYNTHETIC=2, TECHNICAL=4, TEST=14, ppMC=18
+    simulationPassIds: list of numbers
+    tags: {values: list, operation: and|or|none-of}  # values from [Beam Instrumentation, Bookkeeping, CALIBRATION, CCDB, COSMICS, CPV, CRU, CTP, DCS, DCS Shifter, DCS_CALIB, DET_TUNING, DM minute, DP process - FLP199, DPG, ECS, ECS Shifter, EMC, EOS QC, EOS/ECS, EPN, EPN STRESS TEST, EPN/PDP, Emulated PP, Emulated Pb-Pb, EoS, EoS/DCS, EventDisplay, FDD, FIT, FLP, FT0, FV0, HMP, HMPID, IR_100kHz, IR_15MHz, IR_1MHZ, IR_2MHZ, IR_3.8MHz, IR_38, IR_38MHZ, IR_3MHZ, IR_4MHZ, IR_5KHz, ITS, ITS Critical, LHC22a, LHC22b, LHC22c, LHC22d, LHC22e, LHC22f, LHC22g, LHC22h, LHC22i, LHC22j, LHC22k, LHC22l, LHC22m, LHC22n, LHC22o, LHC_IF, LVPS, MCH, MFT, MFT Expert, MID, MU_0.005, MU_0.01, MU_0.03, MU_0.05, Minutes, Not for physics, P2INFO, PDP, PHS, PHYSICS, PILOT 2022, QC, QC Shifter, QC/PDP Shifter, RC, Release Coordination, SL, SL/ECS, SLIMOS, SOFTWARE WORKOUT, SOLAR, SYNTHETIC, SYNTHETIC PP, SYNTHETIC PbPb, Safety, Shift Leader, Solenoid +0.2T, Solenoid +0.5T, Solenoid -0.2T, Solenoid -0.5T, Special Run 2024, Special Run 2025, System Test 2024, System Test 2025, TECHNICAL, TED 2022, TOF, TPC, TPC SCAN, TRD, TRD HV, TRD Kr, TRIGGER, TestTag, VdM_SCAN, YETS Support, ZDC, ZERO Field, oncall, test]
+    tfFileCount: compare int
+    trgEnd: time window
+    trgStart: time window
+    triggerValues: [OFF, LTU, CTP]
+    updatedAt: time window
+/runs/aliceMagnetsCurrentLevels:
+  about: Retrieve distinct combination of levels of alice L3 and dipole current rounded to kilo amperes
+/runs/beamModes:
+  about: Retrieve a list of unique beam modes
+/runs/pdpBeamTypes:
+  about: Retrieve a list of unique PDP beam types
+/runs/reasonTypes:
+  about: Retrieve a list of reason types objects
+/runs/{runNumber}:
+  about: Get run.
+/runs/{runNumber}/flps:
+  about: List the FLPs of a run
+/runs/{runNumber}/logs:
+  about: Get all logs with run.
+/shift-data:
+  about: Route to fetch shift data
+  query_required: [shiftType]
+/simulationPasses:
+  about: List All Simulation Passes with statistics
+  paginate: true
+  sort: [id, name, pwg, jiraId, requestedEventsCount, generatedEventsCount, outputSize]
+/simulationPasses/{id}:
+  about: Get one Simulation Pass by id
+/statistics/environments/historyOccurrences:
+  about: Route to get the environment status history combinations and their occurrences
+  query_required: [from, to]
+/statistics/lhcFills:
+  about: Route to get LHC fill statistics
+  query_required: [from, to]
+/statistics/logs/tagsOccurrences:
+  about: Route to get the tags occurrences in logs
+  query_required: [from, to]
+/statistics/runs/detectorEfficiency:
+  about: Route to get the detectors efficiency per fill
+  query_required: [from, to]
+/statistics/runs/eorReasonsOccurrences:
+  about: Route to get the EoR reasons occurrences in runs
+  query_required: [from, to]
+/statistics/runs/timeBetweenRunsDistribution:
+  about: Route to get time between runs distributions
+  query_required: [from, to]
+/statistics/runs/weeklyDataSize:
+  about: Route to get weekly run data size
+  query_required: [from, to]
+/status/database:
+  about: Retrieves the database status.
+/status/gui:
+  about: Show gui information.
+/tags:
+  about: Get all tags.
+/tags/name:
+  about: Get tag details (emails and mattermost channels) by tag name
+  query_optional: [name]
+/tags/{tagId}:
+  about: Get tag.
+/tags/{tagId}/logs:
+  about: Get all logs with tag.
+  paginate: true
+/tags/{tagId}/runs:
+  about: Get all Runs with tag.

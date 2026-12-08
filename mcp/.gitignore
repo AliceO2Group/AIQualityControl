@@ -1,0 +1,4 @@
+.venv/
+agent/evals_phoenix/datasets/*
+agent/evals_phoenix/eval_results/
+node_modules/

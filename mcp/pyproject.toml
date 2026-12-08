@@ -1,0 +1,45 @@
+[project]
+name = "qc-shifter-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "configparser>=7.2.0",
+    "fastapi>=0.141.1",
+    "fastmcp>=4.0.3",
+    "gradio>=6.26.0",
+    "ipykernel>=7.3.0",
+    "matplotlib>=3.11.1",
+    "mcp>=2.1.1",
+    "npx>=0.1.8",
+    "ollama>=0.6.2",
+    "openai>=3.13.0",
+    "pandas>=3.0,<3.1",
+    "pyyaml>=6.0",
+    "psutil>=7.2.2",
+    "psycopg2>=2.9.12",
+    "requests>=2.32",
+    "sqlalchemy>=2.0.52",
+    "uproot>=5.7.6",
+    "uvicorn>=0.52.4",
+    "arize-phoenix>=20.16.0",
+    "pymysql>=1.2.3",
+    "chromadb>=1.5.9",
+    "pyarrow>=25.0.1",
+    "umap-learn>=0.5.12",
+    "plotly>=7.1.0",
+    "pydantic>=2.13",
+    "anthropic>=1.8",
+    "httpx>=0.28.1",
+    "beautifulsoup4>=4.15.0",
+    "markdownify>=1.2.3",
+    "sentence-transformers>=5",
+    "scikit-learn>=1.9.1",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.3.0",
+    "jupyter>=1.1.1",
+]

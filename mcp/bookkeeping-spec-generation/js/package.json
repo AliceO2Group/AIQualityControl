@@ -1,0 +1,13 @@
+{
+  "name": "bookkeeping-query-bridge",
+  "private": true,
+  "description": "Validates/encodes Bookkeeping API filters by running the real Joi schemas from @aliceo2/bookkeeping, and discovers its real GET routes by parsing (never require()-ing) its routers -- both invoked as subprocesses from construct_http_to_bookkeeping.py. Not a server, not published.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@aliceo2/bookkeeping": "1.20.0",
+    "acorn": "^8.18.0",
+    "joi": "18.2.5"
+  }
+}
